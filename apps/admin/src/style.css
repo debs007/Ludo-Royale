@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-cream font-body text-forest antialiased; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-forest/10 bg-white/80 shadow-card backdrop-blur; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-gradient-to-b from-lemon to-gold text-forest shadow-[0_3px_0_#C99A00] hover:brightness-105; }
+  .btn-green { @apply btn bg-emerald text-white shadow-[0_3px_0_#04442A] hover:brightness-110; }
+  .btn-danger { @apply btn bg-red-600 text-white shadow-[0_3px_0_#7f1d1d] hover:brightness-110; }
+  .btn-ghost { @apply btn border border-forest/15 bg-white text-forest hover:bg-forest/5; }
+  .input { @apply w-full rounded-xl border border-forest/15 bg-white px-3 py-2 text-sm font-semibold text-forest outline-none transition placeholder:text-forest/40 focus:border-emerald focus:ring-4 focus:ring-emerald/15; }
+  .label { @apply mb-1 block text-xs font-extrabold uppercase tracking-wide text-forest/60; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply whitespace-nowrap border-b border-forest/10 bg-forest/[0.03] px-3 py-2 text-xs font-extrabold uppercase tracking-wide text-forest/60; }
+  .table td { @apply whitespace-nowrap border-b border-forest/5 px-3 py-2 font-semibold; }
+  .table tr:hover td { @apply bg-lemon/10; }
+  .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-extrabold; }
+  .h1 { @apply font-display text-2xl font-extrabold; }
+}
+
+.fade-enter-active, .fade-leave-active { transition: opacity .2s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }

@@ -1,0 +1,25 @@
+{
+  "name": "@ludo/engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure, rendering-independent Ludo rules engine, bot strategy, bracket generator and socket protocol types",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.7"
+  }
+}

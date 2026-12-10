@@ -1,0 +1,30 @@
+{
+  "name": "ludo-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Premium 3D multiplayer Ludo platform: Vue 3 + Three.js client, Node.js API/socket/worker, MySQL 8, Redis",
+  "workspaces": [
+    "packages/engine",
+    "apps/backend",
+    "apps/web",
+    "apps/admin"
+  ],
+  "scripts": {
+    "build": "npm run build -w @ludo/engine && npm run build -w @ludo/backend && npm run build -w @ludo/web && npm run build -w @ludo/admin",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test -w @ludo/engine && npm run test -w @ludo/backend",
+    "dev:api": "npm run dev:api -w @ludo/backend",
+    "dev:socket": "npm run dev:socket -w @ludo/backend",
+    "dev:worker": "npm run dev:worker -w @ludo/backend",
+    "dev:web": "npm run dev -w @ludo/web",
+    "dev:admin": "npm run dev -w @ludo/admin",
+    "migrate": "npm run migrate -w @ludo/backend",
+    "seed": "npm run seed -w @ludo/backend"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}
